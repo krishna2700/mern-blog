@@ -16,6 +16,18 @@
       <div class="alert alert-success" role="alert"><%= success %></div>
       <% } %>
       <form action="/posts/add" method="POST" enctype="multipart/form-data">
+        <% if (!user) { %>
+        <div class="mb-3">
+          <label for="guestName" class="form-label">Your Name <span class="text-muted">(optional)</span></label>
+          <input
+            type="text"
+            class="form-control"
+            name="guestName"
+            id="guestName"
+            placeholder="Enter your name or leave blank to post as Guest"
+          />
+        </div>
+        <% } %>
         <div class="mb-3">
           <label for="title" class="form-label">Title</label>
           <input type="text" class="form-control" name="title" id="title" />
@@ -30,7 +42,7 @@
           ></textarea>
         </div>
         <div class="mb-3">
-          <label for="images" class="form-label">Images</label>
+          <label for="images" class="form-label">Images <span class="text-muted">(optional)</span></label>
           <input
             class="form-control"
             type="file"

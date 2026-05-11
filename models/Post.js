@@ -14,8 +14,12 @@ const postSchema = new mongoose.Schema(
     },
     author: {
       type: mongoose.Schema.Types.ObjectId,
-      required: true,
+      required: false,
       ref: "User",
+    },
+    guestName: {
+      type: String,
+      default: "Guest",
     },
     images: [
       {

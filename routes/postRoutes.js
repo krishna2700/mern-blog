@@ -15,10 +15,9 @@ const postRoutes = express.Router();
 
 //get post form
 postRoutes.get("/add", getPostForm);
-//post logic
+//post logic — open to guests
 postRoutes.post(
   "/add",
-  ensureAuthenticated,
   upload.array("images", 5),
   createPost
 );

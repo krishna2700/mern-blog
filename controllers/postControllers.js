@@ -15,37 +15,35 @@ exports.getPostForm = asyncHandler((req, res) => {
 
 //Creating new post
 exports.createPost = asyncHandler(async (req, res) => {
-  const { title, content } = req.body;
-  //validation
-  if (!req.files || req.files.length === 0) {
-    return res.render("newPost", {
-      title: "Create Post",
-      user: req.user,
-      error: "At least one image is required",
-      success: "",
-    });
+  const { title, content, guestName } = req.body;
+
+  // Handle uploaded images (optional)
+  let images = [];
+  if (req.files && req.files.length > 0) {
+    images = await Promise.all(
+      req.files.map(async (file) => {
+        //save the images into our database
+        const newFile = new File({
+          url: file.path,
+          public_id: file.filename,
+          uploaded_by: req.user ? req.user._id : undefined,
+        });
+        await newFile.save();
+        console.log(newFile);
+        return {
+          url: newFile.url,
+          public_id: newFile.public_id,
+        };
+      })
+    );
   }
-  const images = await Promise.all(
-    req.files.map(async (file) => {
-      //save the images into our database
-      const newFile = new File({
-        url: file.path,
-        public_id: file.filename,
-        uploaded_by: req.user._id,
-      });
-      await newFile.save();
-      console.log(newFile);
-      return {
-        url: newFile.url,
-        public_id: newFile.public_id,
-      };
-    })
-  );
-  //create post
+
+  //create post — support both logged-in users and guests
   const newPost = new Post({
     title,
     content,
-    author: req.user._id,
+    author: req.user ? req.user._id : undefined,
+    guestName: req.user ? req.user.username : (guestName || "Guest"),
     images,
   });
   await newPost.save();

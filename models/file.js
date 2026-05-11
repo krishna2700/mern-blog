@@ -13,7 +13,7 @@ const fileSchema = new mongoose.Schema(
     },
     uploaded_by: {
       type: mongoose.Schema.Types.ObjectId,
-      required: true,
+      required: false,
       ref: "User",
     },
   },
