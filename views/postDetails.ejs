@@ -7,11 +7,11 @@
         <div class="card-body">
           <h1 class="card-title"><%= post.title %></h1>
           <p class="card-text text-muted">
-            by <%= post.author.username %> on <%= post.createdAt.toDateString()
-            %>
+            by <%= post.author ? post.author.username : (post.guestName || 'Guest') %> on <%= post.createdAt.toDateString() %>
           </p>
           <p class="card-text"><%= post.content %></p>
 
+          <% if (post.images && post.images.length > 0) { %>
           <h2 class="mt-4">Images</h2>
           <div class="row">
             <% post.images.forEach(image => { %>
@@ -20,9 +20,9 @@
             </div>
             <% }) %>
           </div>
+          <% } %>
 
-          <% if (user && user._id.toString() === post.author._id.toString()) {
-          %>
+          <% if (user && post.author && user._id.toString() === post.author._id.toString()) { %>
           <!-- Only show to the author -->
           <a href="/posts/<%= post._id %>/edit" class="btn btn-primary">
             <i class="fas fa-edit"></i> Edit Post

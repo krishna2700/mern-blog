@@ -15,7 +15,7 @@
       <div class="card-body">
         <h5 class="card-title"><%= post.title %></h5>
         <p class="card-text">
-          by <%= post.author.username %> on <%= post.createdAt.toDateString() %>
+          by <%= post.author ? post.author.username : (post.guestName || 'Guest') %> on <%= post.createdAt.toDateString() %>
         </p>
         <a href="/posts/<%= post._id %>" class="btn btn-primary">Read More</a>
       </div>
